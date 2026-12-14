@@ -13,12 +13,12 @@
 
 ### About me
 
-- 🧠 Senior Full-Stack & AI Engineer with **7+ years** shipping production platforms, from the database to the UI.
-- 📞 Most of my recent work is **real-time AI voice agents** on OpenAI Realtime and GPT-Live over SIP and WebRTC: agents that answer phone calls, chat with website visitors, run live presentations and hold voice interviews, with tool calling, RAG and CRM integrations. Alongside that I've built **food and grocery platforms** end to end (online store and mobile app, ERP with POS, kitchen display screens, courier dispatch and food-delivery marketplace integrations) and **healthcare compliance software** for nursing homes and long-term care facilities (audit workflows, QA review, compliance scoring and PDF reports, with patient data kept out of logs).
-- 🏗️ I build **multi-tenant SaaS** end to end: telephony, usage-based billing, payments, RBAC, third-party integrations and CI/CD on AWS.
-- 🌐 I've delivered across telecom, healthcare, recruiting, food-tech and the public sector, including the Government of Qatar, from compliance tools to ordering and booking systems and bilingual English/Arabic apps.
-- 🌍 Based in **Lahore, Pakistan 🇵🇰**, working remotely with clients in the US and Qatar.
-- 💬 Ask me about voice AI, LLM apps, FastAPI/Django or Next.js.
+- Senior Full-Stack & AI Engineer with **7+ years** shipping production platforms, from the database to the UI.
+- Most of my recent work is **real-time AI voice agents** on OpenAI Realtime and GPT-Live over SIP and WebRTC: agents that answer phone calls, chat with website visitors, run live presentations and hold voice interviews, with tool calling, RAG and CRM integrations. Alongside that I've built **food and grocery platforms** end to end (online store and mobile app, ERP with POS, kitchen display screens, courier dispatch and food-delivery marketplace integrations) and **healthcare compliance software** for nursing homes and long-term care facilities (audit workflows, QA review, compliance scoring and PDF reports, with patient data kept out of logs).
+- I build **multi-tenant SaaS** end to end: telephony, usage-based billing, payments, RBAC, third-party integrations and CI/CD on AWS.
+- I've delivered across telecom, healthcare, recruiting, food-tech and the public sector, including the Government of Qatar, from compliance tools to ordering and booking systems and bilingual English/Arabic apps.
+- Based in **Lahore, Pakistan 🇵🇰**, working remotely with clients in the US and Qatar.
+- Ask me about voice AI, LLM apps, FastAPI/Django or Next.js.
 
 <sub>Most of my work lives in private client repositories. The pinned projects below are my open-source work.</sub>
 
