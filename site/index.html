@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talha Javed, Senior Full-Stack &amp; AI Engineer</title>
+<meta name="description" content="Talha Javed builds real-time AI voice agents and the multi-tenant platforms around them. Based in Lahore, working remotely with clients in the US and Qatar.">
+<meta name="theme-color" content="#ffb81c">
+<link rel="canonical" href="https://talhabinjaved.netlify.app/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://talhabinjaved.netlify.app/">
+<meta property="og:title" content="Talha Javed, Senior Full-Stack &amp; AI Engineer">
+<meta property="og:description" content="Real-time AI voice agents, and the platforms around them.">
+<meta property="og:image" content="https://talhabinjaved.netlify.app/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script src="/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#work">Skip to work</a>
+
+<div class="hero">
+  <header class="wrap top">
+    <span class="name">Talha Javed</span>
+    <nav aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#code">Code</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main class="wrap hero-grid">
+    <div class="pitch">
+      <h1>I build software that picks up the phone.</h1>
+      <p>I'm a senior full-stack and AI engineer. For the last while that has mostly meant voice agents that answer real calls, plus the billing, permissions and back office that make them a product.</p>
+      <a class="button" href="mailto:talhajaved02@gmail.com">Email me</a>
+    </div>
+
+    <section class="call" aria-labelledby="call-title">
+      <h2 id="call-title">Call me, sort of</h2>
+      <p class="hint">Pick a question. Pick another while I'm talking and I'll stop and listen.</p>
+
+      <div class="tape" aria-hidden="true">
+        <div class="lane"><span>You</span><canvas id="lane-you"></canvas></div>
+        <div class="lane"><span>Talha</span><canvas id="lane-me"></canvas></div>
+      </div>
+
+      <div class="caption">
+        <p class="asked" id="asked">What do you do?</p>
+        <p class="answer" id="answer">I build AI agents that hold a conversation in real time, over phone lines and in the browser. Then I build the rest of the product around them.</p>
+      </div>
+      <p class="sr" id="live" aria-live="polite"></p>
+
+      <div class="questions" id="questions" role="group" aria-label="Questions to ask">
+        <button type="button" data-q="0">What do you do?</button>
+        <button type="button" data-q="1">What's hard about voice?</button>
+        <button type="button" data-q="2">Only AI work?</button>
+        <button type="button" data-q="3">Where are you?</button>
+      </div>
+      <noscript><p class="hint">The questions need JavaScript. Everything else on this page works without it.</p></noscript>
+    </section>
+  </main>
+</div>
+
+<section class="wrap block" id="work">
+  <h2>What I've shipped</h2>
+  <p class="lede">Seven years of production platforms, from the database to the screen. Most of it sits in private client repositories, so here is what it does instead of who it's for.</p>
+
+  <article class="lead-job">
+    <h3>Voice agents that handle the whole call</h3>
+    <div>
+      <p>Agents that answer phone calls, chat with website visitors, run live presentations and hold voice interviews. They look things up, use tools and write back to the CRM while the person is still talking.</p>
+      <p>They run on OpenAI Realtime and GPT-Live over SIP and WebRTC, inside a multi-tenant platform with telephony, usage-based billing and role-based access.</p>
+    </div>
+  </article>
+
+  <div class="jobs">
+    <article>
+      <h3>Food and grocery</h3>
+      <p>An online store and mobile app, an ERP with point of sale, kitchen display screens, courier dispatch and delivery marketplace integrations, all working from the same orders.</p>
+    </article>
+    <article>
+      <h3>Healthcare compliance</h3>
+      <p>Audit workflows, QA review, compliance scoring and PDF reports for nursing homes and long-term care facilities, with patient data kept out of the logs.</p>
+    </article>
+    <article>
+      <h3>Public sector</h3>
+      <p>Platforms for the Government of Qatar, and bilingual English and Arabic apps that read properly in both directions.</p>
+    </article>
+  </div>
+</section>
+
+<section class="code" id="code">
+  <div class="wrap block">
+    <h2>Code you can read</h2>
+    <ul class="repos">
+      <li><a href="https://github.com/talhabinjaved/voice-ai-agents-openai-telnyx"><strong>Voice agent on Telnyx</strong><span>Gives a phone number a real-time AI agent that can talk, transfer the caller to a department and hang up. FastAPI and OpenAI Realtime.</span></a></li>
+      <li><a href="https://github.com/talhabinjaved/voice-ai-agents-ringcentral"><strong>Voice agent on RingCentral</strong><span>The same idea on a RingCentral line, with customer lookup, billing questions and routing to a person.</span></a></li>
+      <li><a href="https://github.com/talhabinjaved/HireMatch"><strong>HireMatch</strong><span>An API that shortlists CVs against a job description and explains the strengths and gaps it found.</span></a></li>
+      <li><a href="https://github.com/talhabinjaved/ai-document-assistant"><strong>AI Document Assistant</strong><span>Ask questions of your own documents in English, Arabic or French. It can summarise email threads too.</span></a></li>
+    </ul>
+    <p class="more"><a href="https://github.com/talhabinjaved">All my public repositories on GitHub</a></p>
+  </div>
+</section>
+
+<section class="wrap block tools">
+  <h2>What I work with</h2>
+  <dl>
+    <div><dt>AI and voice</dt><dd>OpenAI Realtime, GPT-Live, LangChain, RAG, MCP, vector search, SIP, WebRTC</dd></div>
+    <div><dt>Backend</dt><dd>Python, FastAPI, Django, Flask, Ruby on Rails, PostgreSQL, Redis, MongoDB</dd></div>
+    <div><dt>Frontend</dt><dd>TypeScript, React, Next.js, Tailwind CSS</dd></div>
+    <div><dt>Cloud</dt><dd>AWS, Azure, Docker, GitHub Actions, Nginx, Linux</dd></div>
+  </dl>
+</section>
+
+<footer class="contact" id="contact">
+  <div class="wrap block">
+    <h2>Your turn to talk.</h2>
+    <p>Tell me what you're building and where it's stuck.</p>
+    <a class="mail" href="mailto:talhajaved02@gmail.com">talhajaved02@gmail.com</a>
+    <p class="links"><a href="https://www.linkedin.com/in/talhajaved02/">LinkedIn</a> <a href="https://github.com/talhabinjaved">GitHub</a></p>
+    <p class="place">Lahore, Pakistan. Working remotely with clients in the US and Qatar.</p>
+  </div>
+</footer>
+</body>
+</html>
