@@ -1,91 +1,162 @@
-// The call: two lanes of a recording. Time only moves while someone is
-// speaking, and asking a new question mid-answer cuts the answer off.
+// A phone for a portfolio. Every extension in the directory is a <details>;
+// dialling its number rings, then opens it. Works as a plain list without JS.
 (() => {
-  const LINES = [
-    ["What do you do?", "I build AI agents that hold a conversation in real time, over phone lines and in the browser. Then I build the rest of the product around them."],
-    ["What's hard about voice?", "Interruptions. People change their mind halfway through your sentence, and the agent has to stop at once and remember how much it actually said. Try it on me."],
-    ["Only AI work?", "No. I've built online stores, kitchen screens, courier dispatch and healthcare audit tools. Usually I take the whole thing, from the database to the interface."],
-    ["Where are you?", "Lahore, working remotely with clients in the US and Qatar. Email is the quickest way to reach me."],
-  ];
-  const $ = (id) => document.getElementById(id);
-  const asked = $("asked"), answer = $("answer"), live = $("live");
-  const buttons = [...document.querySelectorAll("#questions button")];
-  const lanes = [[$("lane-you"), "#ffb81c"], [$("lane-me"), "#93e6cb"]];
+  const $ = (s) => document.querySelector(s);
+  const book = [...document.querySelectorAll("details[data-ext]")];
+  const byExt = new Map(book.map((d) => [d.dataset.ext, d]));
+  const exts = [...byExt.keys()];
+  const keys = new Map([...document.querySelectorAll(".key")].map((b) => [b.dataset.d, b]));
+  const digits = $("#digits"), status = $("#status"), clock = $("#clock");
+  const bar = $("#callbar"), barNum = $("#bar-num"), barName = $("#bar-name"), barClock = $("#bar-clock");
+  const soundBtn = $("#sound");
   const still = matchMedia("(prefers-reduced-motion: reduce)");
-  const STEP = 7, BAR = 4, TICK = 55, WORD = 175;
+  const ROW = [697, 770, 852, 941], COL = [1209, 1336, 1477], ORDER = "123456789*0#";
+  const READY = "Ready. Dial a number, then press # to call.";
 
-  const tape = []; // [who, level]; who: 0 caller, 1 Talha, -1 silence
-  let n = 0;
-  const speak = (who) => {
-    n++;
-    const syllable = Math.abs(Math.sin(n * 0.55) * Math.sin(n * 0.17 + 1));
-    tape.push([who, who < 0 ? 0 : 0.15 + 0.85 * syllable * (0.55 + 0.45 * Math.random())]);
-    if (tape.length > 400) tape.shift();
-  };
-
-  const draw = () => lanes.forEach(([canvas, color], who) => {
-    const w = canvas.clientWidth, h = canvas.clientHeight, dpr = devicePixelRatio || 1;
-    if (canvas.width !== Math.round(w * dpr)) canvas.width = Math.round(w * dpr);
-    if (canvas.height !== Math.round(h * dpr)) canvas.height = Math.round(h * dpr);
-    const c = canvas.getContext("2d");
-    c.setTransform(dpr, 0, 0, dpr, 0, 0);
-    c.clearRect(0, 0, w, h);
-    const fit = Math.floor(w / STEP);
-    for (let i = 0; i < fit; i++) {
-      const s = tape[tape.length - 1 - i];
-      const on = s && s[0] === who;
-      const bar = on ? Math.max(BAR, s[1] * h) : 2;
-      c.fillStyle = on ? color : "#6b4a78";
-      c.fillRect(w - (i + 1) * STEP, (h - bar) / 2, BAR, bar);
-    }
+  // Numbers are set as one coloured cell per digit.
+  const paint = (el, s) => el.replaceChildren(...[...s].map((ch) => {
+    const c = document.createElement("span");
+    c.dataset.d = ch;
+    c.textContent = ch;
+    return c;
+  }));
+  document.querySelectorAll(".num").forEach((n) => paint(n, n.textContent.trim()));
+  book.forEach((d) => {
+    const flag = document.createElement("p");
+    flag.className = "flag";
+    flag.setAttribute("aria-hidden", "true");
+    paint(flag, d.dataset.ext);
+    d.querySelector(".story").prepend(flag);
   });
 
-  const record = (id) => {
-    const [q, a] = LINES[id];
-    for (let i = 0; i < 12; i++) speak(0);
-    for (let i = 0; i < 3; i++) speak(-1);
-    for (let i = 0; i < a.split(" ").length; i++) speak(1);
-    asked.textContent = q;
-    answer.textContent = a;
+  // Sound: real DTMF pairs, ringback (440 + 480 Hz) and the three rising
+  // tones a network plays for a number that is not in service.
+  let ctx, sound = true;
+  const tone = (freqs, at, dur, vol = 0.07) => {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!sound || !AC) return;
+    ctx = ctx || new AC();
+    if (ctx.state === "suspended") ctx.resume();
+    const t = ctx.currentTime + at, g = ctx.createGain();
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(vol, t + 0.01);
+    g.gain.setValueAtTime(vol, t + dur - 0.02);
+    g.gain.linearRampToValueAtTime(0, t + dur);
+    g.connect(ctx.destination);
+    freqs.forEach((f) => {
+      const o = ctx.createOscillator();
+      o.frequency.value = f;
+      o.connect(g);
+      o.start(t);
+      o.stop(t + dur);
+    });
+  };
+  soundBtn.addEventListener("click", () => {
+    sound = !sound;
+    soundBtn.setAttribute("aria-pressed", String(sound));
+    soundBtn.textContent = sound ? "Sound on" : "Sound off";
+  });
+
+  let dialled = "", live = null, stale = false, wait = 0, tick = 0;
+  const show = () => paint(digits, dialled);
+  const say = (t) => { status.textContent = t; };
+
+  const hangUp = (msg = READY) => {
+    clearTimeout(wait);
+    clearInterval(tick);
+    const d = live;
+    live = null;
+    stale = false;
+    if (d) d.open = false;
+    bar.hidden = true;
+    document.body.classList.remove("oncall");
+    clock.textContent = "";
+    dialled = "";
+    show();
+    say(msg);
   };
 
-  let timer = 0, talking = false;
-  const press = (id) => buttons.forEach((b, i) => b.setAttribute("aria-pressed", String(i === id)));
-
-  const ask = (id) => {
-    const [q, a] = LINES[id];
-    clearInterval(timer);
-    press(id);
-    live.textContent = a;
-    if (still.matches) { record(id); draw(); return; }
-
-    // Caught mid-sentence: leave the cut-off words up while the caller speaks.
-    if (talking) answer.textContent = answer.textContent.replace(/[.,]?$/, "") + "\u2026";
-    else answer.textContent = "";
-    talking = false;
-    asked.textContent = q;
-
-    const words = a.split(" ");
-    const listen = 14, pause = 5;
-    let t = 0;
-    timer = setInterval(() => {
-      t++;
-      if (t <= listen) speak(0);
-      else if (t <= listen + pause) speak(-1);
-      else {
-        talking = true;
-        const said = Math.ceil(((t - listen - pause) * TICK) / WORD);
-        answer.textContent = words.slice(0, said).join(" ");
-        speak(1);
-        if (said >= words.length) { clearInterval(timer); talking = false; }
-      }
-      draw();
-    }, TICK);
+  const connect = (ext, rang) => {
+    const d = byExt.get(ext);
+    clearTimeout(wait);
+    clearInterval(tick);
+    live = d;
+    stale = false;
+    dialled = ext;
+    show();
+    book.forEach((o) => { if (o !== d && o.open) o.open = false; });
+    d.open = true;
+    const name = d.querySelector(".nm").textContent;
+    say(`Connected to ${ext}, ${name}.`);
+    paint(barNum, ext);
+    barName.textContent = name;
+    bar.hidden = false;
+    document.body.classList.add("oncall");
+    const t0 = Date.now();
+    const time = () => {
+      const s = Math.floor((Date.now() - t0) / 1000);
+      clock.textContent = barClock.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+    };
+    time();
+    tick = setInterval(time, 1000);
+    if (rang) d.scrollIntoView({ behavior: still.matches ? "auto" : "smooth", block: "start" });
   };
 
-  buttons.forEach((b, i) => b.addEventListener("click", () => ask(i)));
-  addEventListener("resize", draw);
-  record(0);
-  press(0);
-  draw();
+  const call = () => {
+    clearTimeout(wait);
+    if (!dialled || live) return;
+    stale = true;
+    if (!byExt.has(dialled)) {
+      say(`${dialled} is not in service. Pick a number from the directory.`);
+      [950, 1400, 1800].forEach((f, i) => tone([f], i * 0.28, 0.26));
+      return;
+    }
+    const ext = dialled;
+    say(`Calling ${ext}.`);
+    tone([440, 480], 0, 0.9, 0.05);
+    wait = setTimeout(() => connect(ext, true), still.matches ? 0 : 1100);
+  };
+
+  // Like a real exchange: connect at once when the number can't get longer,
+  // otherwise wait a moment in case more digits are coming.
+  const plan = () => {
+    clearTimeout(wait);
+    if (!dialled) return say(READY);
+    const exact = byExt.has(dialled);
+    const more = exts.some((e) => e !== dialled && e.startsWith(dialled));
+    say(more ? "Dialling. Keep going, or press # to call." : "Dialling.");
+    if (exact || !more) wait = setTimeout(call, exact && !more ? 600 : exact ? 1800 : 900);
+  };
+
+  const press = (k) => {
+    const b = keys.get(k), i = ORDER.indexOf(k);
+    if (b) { b.classList.add("down"); setTimeout(() => b.classList.remove("down"), 120); }
+    tone([ROW[Math.floor(i / 3)], COL[i % 3]], 0, 0.13);
+    if (k === "#") return call();
+    if (k === "*") {
+      if (live || stale) return hangUp();
+      dialled = dialled.slice(0, -1);
+      show();
+      return plan();
+    }
+    if (live || stale) hangUp();
+    if (dialled.length >= 8) return;
+    dialled += k;
+    show();
+    plan();
+  };
+
+  keys.forEach((b, k) => b.addEventListener("click", () => press(k)));
+  $("#hang").addEventListener("click", () => hangUp());
+  book.forEach((d) => d.addEventListener("toggle", () => {
+    if (d.open && live !== d) connect(d.dataset.ext, false);
+    else if (!d.open && live === d) hangUp();
+  }));
+  addEventListener("keydown", (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key.length === 1 && ORDER.includes(e.key)) press(e.key);
+    else if (e.key === "Backspace" && !live && !stale) { dialled = dialled.slice(0, -1); show(); plan(); }
+    else if (e.key === "Enter" && !e.target.closest("button, summary, a")) call();
+    else if (e.key === "Escape" && (live || stale || dialled)) hangUp();
+  });
 })();
