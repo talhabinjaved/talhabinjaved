@@ -4,102 +4,292 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Talha Javed, Senior Full-Stack &amp; AI Engineer</title>
-<meta name="description" content="Dial a number from Talha Javed's CV. Every extension is a real project: AI voice agents, multi-tenant platforms and the fixes behind the numbers.">
-<meta name="theme-color" content="#f0f0ec">
+<meta name="description" content="Everything Talha Javed launched is still in orbit. Explore 21 products across Origen, ScribeRunner, Torba, Deal Titan and Syllaby on an interactive Earth.">
+<meta name="theme-color" content="#02030a">
 <link rel="canonical" href="https://talhabinjaved.netlify.app/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://talhabinjaved.netlify.app/">
-<meta property="og:title" content="Talha Javed. Dial a number from my CV.">
-<meta property="og:description" content="Every number is an extension, and every extension is a real project.">
+<meta property="og:title" content="Talha Javed. Everything I launched is still in orbit.">
+<meta property="og:description" content="21 products, one satellite each. Drag the Earth and board one.">
 <meta property="og:image" content="https://talhabinjaved.netlify.app/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
-<script src="/main.js" defer></script>
+<script type="module" src="/app.js"></script>
 </head>
 <body>
-<header class="wrap top">
-  <strong>Talha Javed</strong>
-  <nav aria-label="Contact">
-    <a href="mailto:talhajaved02@gmail.com">Email</a>
-    <a href="https://www.linkedin.com/in/talhajaved02/">LinkedIn</a>
-    <a href="https://github.com/talhabinjaved">GitHub</a>
-  </nav>
-</header>
+<a class="skip" href="#work">Skip to the list of work</a>
 
-<main class="wrap grid">
-  <section class="phone" aria-labelledby="title">
-    <h1 id="title">Dial a number from my CV.</h1>
-    <p class="intro">I'm a senior full-stack and AI engineer with 7+ years of building production software, mostly AI voice agents and the platforms around them. Every number here is real, and each one answers with the work behind it.</p>
+<section class="stage" aria-label="My work, shown as satellites around the Earth">
+  <div class="view" aria-hidden="true"></div>
+  <div class="labels" aria-hidden="true"></div>
 
-    <div class="screen">
-      <div id="digits" class="cells" aria-label="Number dialled"></div>
-      <p class="status"><span id="status" aria-live="polite">Ready. Try 8171, or pick a number from the directory.</span> <span id="clock"></span></p>
-    </div>
+  <header class="top">
+    <p class="name">Talha Javed<small>Senior full-stack and AI engineer</small></p>
+    <nav aria-label="Site">
+      <a href="#about">About</a>
+      <a href="#work">List view</a>
+      <a class="cta" href="mailto:talhajaved02@gmail.com">Email me</a>
+    </nav>
+  </header>
 
-    <div class="pad" role="group" aria-label="Keypad">
-      <span></span><span class="hz c">1209 Hz</span><span class="hz c">1336 Hz</span><span class="hz c">1477 Hz</span>
-        <span class="hz">697 Hz</span><button type="button" class="key" data-d="1" aria-label="1 "><b>1</b><small></small></button><button type="button" class="key" data-d="2" aria-label="2 ABC"><b>2</b><small>ABC</small></button><button type="button" class="key" data-d="3" aria-label="3 DEF"><b>3</b><small>DEF</small></button>
-        <span class="hz">770 Hz</span><button type="button" class="key" data-d="4" aria-label="4 GHI"><b>4</b><small>GHI</small></button><button type="button" class="key" data-d="5" aria-label="5 JKL"><b>5</b><small>JKL</small></button><button type="button" class="key" data-d="6" aria-label="6 MNO"><b>6</b><small>MNO</small></button>
-        <span class="hz">852 Hz</span><button type="button" class="key" data-d="7" aria-label="7 PQRS"><b>7</b><small>PQRS</small></button><button type="button" class="key" data-d="8" aria-label="8 TUV"><b>8</b><small>TUV</small></button><button type="button" class="key" data-d="9" aria-label="9 WXYZ"><b>9</b><small>WXYZ</small></button>
-        <span class="hz">941 Hz</span><button type="button" class="key" data-d="*" aria-label="* delete"><b>*</b><small>delete</small></button><button type="button" class="key" data-d="0" aria-label="0 "><b>0</b><small></small></button><button type="button" class="key" data-d="#" aria-label="# call"><b>#</b><small>call</small></button>
-    </div>
+  <div class="intro">
+    <h1>Everything I launched is still in orbit.</h1>
+    <p>Drag to turn the Earth. Click a satellite to board it and see the work behind it.</p>
+  </div>
 
-    <div class="under">
-      <p>Each key plays its real phone tone, two frequencies at once. The row's tone sets the key's colour and the column's tone sets its brightness.</p>
-      <button type="button" class="sound" id="sound" aria-pressed="true">Sound on</button>
-    </div>
+  <nav class="legend" aria-label="Companies">
+      <button type="button" class="co-btn c-origen" data-co="origen"><i></i><span>Origen / UnifiCX</span><b>5</b></button>
+      <button type="button" class="co-btn c-tasmu" data-co="tasmu"><i></i><span>TASMU, Smart Qatar</span><b>2</b></button>
+      <button type="button" class="co-btn c-scribe" data-co="scribe"><i></i><span>ScribeRunner</span><b>3</b></button>
+      <button type="button" class="co-btn c-torba" data-co="torba"><i></i><span>Torba</span><b>5</b></button>
+      <button type="button" class="co-btn c-deal" data-co="deal"><i></i><span>Deal Titan</span><b>2</b></button>
+      <button type="button" class="co-btn c-syllaby" data-co="syllaby"><i></i><span>Syllaby</span><b>1</b></button>
+      <button type="button" class="co-btn c-own" data-co="own"><i></i><span>Freelance and open source</span><b>3</b></button>
+      </nav>
+
+  <aside class="panel" id="panel" hidden aria-labelledby="panel-title">
+    <button type="button" class="x" id="panel-close" aria-label="Close">Close</button>
+    <div id="panel-body"></div>
+    <div class="panel-nav"><button type="button" id="prev">Previous</button><button type="button" id="next">Next</button></div>
+  </aside>
+</section>
+
+<main class="list" id="work">
+  <h2>All the work, as a list</h2>
+  <p class="lede">21 products across 7 groups. This is the same content as the satellites, for when you just want to read.</p>
+
+  <section class="co c-origen" data-co="origen" data-place="doha">
+    <h3><i></i>Origen / UnifiCX</h3>
+    <p class="about">An IT, telecom and AI company in Qatar and the US. UnifiCX is its AI product brand. I&#x27;ve been a lead engineer there since September 2022.</p>
+    <article class="pr" id="unificx-platform" data-status="Live">
+      <h4>UnifiCX Platform <span class="chip">Live</span></h4>
+      <p class="what">One portal where a business gets phone numbers, a cloud phone system and AI agents for calls and chat.</p>
+      <p class="part"><b>My part.</b> I started it in 2025 and I&#x27;m its main author, working with a colleague and a designer.</p>
+      <ul><li>Serves 250+ business tenants.</li><li>All voice runs on OpenAI&#x27;s SIP and WebRTC links, so our servers carry no audio.</li><li>The phone-system list went from 3 to 5 seconds down to under 0.13 seconds.</li><li>Each usage report gets an ID saved before Stripe is called, so a crash can&#x27;t bill a customer twice.</li></ul>
+      <p class="scene"><b>What you would see.</b> An AI voice answers a call, books a callback and transfers the caller to a person.</p>
+      <p class="stack">Built with Django, FastAPI, Celery, Next.js, PostgreSQL, Telnyx, Stripe, OpenAI, AWS.</p>
+      <p class="more"><a href="https://www.unificx.com">unificx.com</a></p>
+    </article>
+    <article class="pr" id="screenpilot" data-status="Live">
+      <h4>ScreenPilot <span class="chip">Live</span></h4>
+      <p class="what">A hiring tool that reads a CV, runs an AI voice interview and builds a candidate profile backed by evidence.</p>
+      <p class="part"><b>My part.</b> I built almost all of it.</p>
+      <ul><li>Covers the whole loop: CV claims, a voice interview in the browser, skill scoring and matching you can explain.</li><li>Vague answers score low, and every score shows how much of the role it covers.</li><li>About 1,260 API tests and 1,340 web tests.</li></ul>
+      <p class="scene"><b>What you would see.</b> A candidate talks to an AI interviewer with live captions, and the recruiter sees the result with an Advance button.</p>
+      <p class="stack">Built with Next.js, React, FastAPI, PostgreSQL, Redis, OpenAI Realtime, WebRTC.</p>
+      <p class="more"><a href="https://screenpilot.unificx.com">screenpilot.unificx.com</a></p>
+    </article>
+    <article class="pr" id="dev-studio" data-status="Live, internal">
+      <h4>Origen Dev Studio <span class="chip">Live, internal</span></h4>
+      <p class="what">A workspace where AI drafts the specs, designs and plans for a product idea, and people approve each step.</p>
+      <p class="part"><b>My part.</b> I built it alone.</p>
+      <ul><li>Keeps client companies apart with row-level security in the database.</li><li>Every paid AI run is previewed and approved against the client&#x27;s budget.</li><li>Syncs with Linear and GitHub, so an AI coder picks up approved tickets.</li></ul>
+      <p class="scene"><b>What you would see.</b> A lead reads an AI-written spec, clicks Approve, and the ticket appears in Linear.</p>
+      <p class="stack">Built with FastAPI, PostgreSQL, Next.js, Anthropic, OpenAI and Google models.</p>
+      
+    </article>
+    <article class="pr" id="marketing-platform" data-status="In progress">
+      <h4>UnifiCX Marketing Platform <span class="chip">In progress</span></h4>
+      <p class="what">A marketing tool with a CRM, campaigns, cold email, lead sources and ad-spend reports.</p>
+      <p class="part"><b>My part.</b> I chose the stack and built the infrastructure, the deploy pipeline and a UI refresh. A colleague wrote most of the features.</p>
+      <ul><li>Split the tests across workers: 3m47s locally, against about 15 minutes in CI before.</li><li>Hosting on EC2 with deploys from CI and automatic rollback.</li><li>Every setting lives in Terraform and Secrets Manager, so nothing is set by hand.</li></ul>
+      <p class="scene"><b>What you would see.</b> A marketer queues a cold-email sequence that waits for an admin to approve it.</p>
+      <p class="stack">Built with Django, Celery, PostgreSQL, Valkey, Next.js, Terraform, AWS.</p>
+      
+    </article>
+    <article class="pr" id="ai-ivr" data-status="Retired">
+      <h4>Origen AI IVR <span class="chip">Retired</span></h4>
+      <p class="what">An AI phone menu that answered calls, looked up orders and transferred callers to the right department.</p>
+      <p class="part"><b>My part.</b> I built it alone in 2025. It led to the voice service inside the UnifiCX Platform.</p>
+      <ul><li>Bridged phone calls to OpenAI&#x27;s Realtime API, with one model listening and speaking.</li><li>Transfers waited until the AI finished its sentence.</li><li>Replaced three chained speech services with one, because the chain was too slow.</li></ul>
+      <p class="scene"><b>What you would see.</b> You ask where your order is, hear the status, then get put through to sales.</p>
+      <p class="stack">Built with FastAPI, Telnyx, OpenAI Realtime, PostgreSQL, Redis.</p>
+      
+    </article>
   </section>
 
-  <section class="book" aria-labelledby="book">
-    <h2 id="book">Directory</h2>
-    <p class="lede">In a hurry? Every extension is listed here. Open any line to hear from it.</p>
+  <section class="co c-tasmu" data-co="tasmu" data-place="doha">
+    <h3><i></i>TASMU, Smart Qatar</h3>
+    <p class="about">Qatar&#x27;s smart-nation program, run by the Ministry of Communications and IT. I built these two platforms for it at Origen.</p>
+    <article class="pr" id="aqms" data-status="Delivered">
+      <h4>Air quality for the FIFA World Cup 2022 <span class="chip">Delivered</span></h4>
+      <p class="what">A dashboard that monitored and forecast the air quality around the World Cup stadiums, to protect players and visitors.</p>
+      <p class="part"><b>My part.</b> I built the dashboard and the code that reads and prepares the stadium-area data.</p>
+      <ul><li>Monitoring and forecasting in one view.</li><li>Built for the 2022 World Cup in Qatar.</li></ul>
+      <p class="scene"><b>What you would see.</b> A map of the stadiums, each showing the air quality now and the forecast for tomorrow.</p>
+      <p class="stack">Built with Python, Flask, Pandas, Azure, Databricks.</p>
+      
+    </article>
+    <article class="pr" id="flow" data-status="Delivered">
+      <h4>Flow, crowd management <span class="chip">Delivered</span></h4>
+      <p class="what">A real-time dashboard that shows crowd levels and who is in the crowd, on a live map.</p>
+      <p class="part"><b>My part.</b> I engineered the APIs behind the dashboard.</p>
+      <ul><li>Handled 10,000+ requests a day.</li><li>Deployed for 3 customers.</li><li>Ran on Azure Functions over Azure Data Explorer, shown on Azure Maps.</li></ul>
+      <p class="scene"><b>What you would see.</b> A city map where the crowd level at each place rises and falls as people move.</p>
+      <p class="stack">Built with Python, Azure Functions, Azure Data Explorer, Azure Maps.</p>
+      
+    </article>
+  </section>
 
-    <h3>Origen <span>Senior software engineer on contract, Doha, since September 2022</span></h3>
-    <details data-ext="250"><summary><span class="nm">Unificx, AI voice agents and telecom</span><span class="num cells">250</span></summary><div class="story"><h4>250+ businesses on one platform</h4><p>Unificx is a self-serve platform where businesses buy phone numbers and a cloud PBX, then run AI voice agents, chatbots and AI-led presentations on them. I founded its engineering and still lead it.</p><p>It serves 250+ business tenants and handles 1,000+ calls a day at 99.9% uptime. Billing is usage-based on Stripe, built so that a crash halfway through a sync can never charge a customer twice.</p><p class="kit">Built with Python, FastAPI, Django, PostgreSQL, Redis, Celery, OpenAI GPT-Live, Telnyx, Yeastar PBX, Stripe, AWS.</p><p class="kit">See <a href="https://unificx.com">unificx.com</a>.</p></div></details>
-    <details data-ext="1900"><summary><span class="nm">One voice engine for every channel</span><span class="num cells">1900</span></summary><div class="story"><h4>1,900 lines of audio code, deleted</h4><p>I designed the voice-agent engine so that SIP phone lines, web widgets over WebRTC and live AI presentations all follow one conversational policy.</p><p>Then I moved every channel to OpenAI GPT-Live, which let me delete about 1,900 lines of custom audio code.</p><p class="kit">Built with OpenAI GPT-Live and Realtime API, SIP, WebRTC, FastAPI.</p></div></details>
-    <details data-ext="176"><summary><span class="nm">Tools that tenants plug into their agents</span><span class="num cells">176</span></summary><div class="story"><h4>A CRM tool schema, from 176 KB to 31 KB</h4><p>Tenants connect their own tools to their agents through a Model Context Protocol registry I built, with OAuth 2.1 and PKCE, circuit breakers and a rate limit per server.</p><p>Shrinking one CRM tool schema from 176 KB to 31 KB kept the agents quick. HubSpot, Zoho CRM and Okta connect the same way.</p><p class="kit">Built with Model Context Protocol, OAuth 2.1, HubSpot, Zoho CRM, Okta.</p></div></details>
-    <details data-ext="80"><summary><span class="nm">Keeping calls safe during releases</span><span class="num cells">80</span></summary><div class="story"><h4>Database connections, from 400 to 80</h4><p>Worst-case PostgreSQL connections dropped from 400 to 80. I moved post-call analysis onto durable Celery queues, so a worker restart can no longer lose a call's transcript.</p><p>Hosting moved from Fly.io to AWS, two codebases became one, and 900+ automated tests now gate every release so that a portal deploy never drops a live call.</p><p class="kit">Built with PostgreSQL, Celery, AWS (EC2, ALB, RDS, ElastiCache, SQS), GitHub Actions.</p></div></details>
-    <details data-ext="183"><summary><span class="nm">ScreenPilot, AI recruiting</span><span class="num cells">183</span></summary><div class="story"><h4>183 endpoints, built end to end</h4><p>ScreenPilot reads CVs, runs AI voice interviews and matches candidates to roles with reasons you can check. I architected and built all of it.</p><p>Interviews run on the OpenAI Realtime API in the browser, and candidates can interrupt. The model grades the evidence, but plain code computes the score, so every result can be audited. The API test suite went from about 200 seconds to 40 across 1,725 tests.</p><p class="kit">Built with Next.js, React, TypeScript, FastAPI, PostgreSQL, Redis, OpenAI Realtime API, WebRTC, AWS.</p><p class="kit">See <a href="https://screenpilot.unificx.com">screenpilot.unificx.com</a>.</p></div></details>
-    <details data-ext="2022"><summary><span class="nm">Air quality for the World Cup</span><span class="num cells">2022</span></summary><div class="story"><h4>Built for FIFA World Cup 2022</h4><p>For Qatar's TASMU smart-nation program I built an air-quality monitoring and forecasting dashboard for the 2022 World Cup, covering the areas around the stadiums.</p><p>On the same program I built the APIs behind Flow, a real-time crowd-management dashboard that handled 10K+ requests a day for 3 customers.</p><p class="kit">Built with Python, Flask, Azure Functions, Azure Data Explorer, Databricks, Azure Maps.</p></div></details>
-    <details data-ext="70"><summary><span class="nm">A document assistant in three languages</span><span class="num cells">70</span></summary><div class="story"><h4>Document lookups, 70% faster</h4><p>A document assistant that answers questions in English, Arabic and French. It cut document lookup time by 70%.</p><p class="kit">Built with LangChain, FAISS, Azure OpenAI, Docker, Azure Pipelines.</p></div></details>
+  <section class="co c-scribe" data-co="scribe" data-place="us">
+    <h3><i></i>ScribeRunner</h3>
+    <p class="about">A US healthcare software company: prior authorization, nursing-home compliance and single sign-on. I&#x27;ve been a full-stack engineer there since September 2025.</p>
+    <article class="pr" id="cap" data-status="Live">
+      <h4>Clinical Audit Portal <span class="chip">Live</span></h4>
+      <p class="what">A web app that replaces paper compliance audits in nursing homes, with scores and branded PDF reports.</p>
+      <p class="part"><b>My part.</b> I started it and led it. A second engineer built a large share.</p>
+      <ul><li>Loaded 65 audit forms and 435 keywords. Uncategorised keywords fell from 71% to 1.8%.</li><li>Built a clinical rounding workflow: census import, schedules, note drafting and sign-off.</li><li>An import never says complete if a row failed: every row lands in exactly one outcome.</li><li>4,097 backend tests pass.</li></ul>
+      <p class="scene"><b>What you would see.</b> A director clicks Approve, the score locks, and a PDF on the facility&#x27;s letterhead downloads.</p>
+      <p class="stack">Built with FastAPI, SQLAlchemy, PostgreSQL, Redis, Next.js, WeasyPrint, AWS.</p>
+      
+    </article>
+    <article class="pr" id="sai-access" data-status="Live">
+      <h4>SAI Access <span class="chip">Live</span></h4>
+      <p class="what">A portal where staff handle insurance checks and prior authorizations for medical practices.</p>
+      <p class="part"><b>My part.</b> I set up the first backend, led the move to one repository and new AWS servers, and built the AI features. Others built most of the daily modules.</p>
+      <ul><li>Smart Case Creation: drop in a photo or PDF and AI fills only the empty fields. Nothing saves until a person confirms.</li><li>AI appeal letters, with every fact cited to its source page.</li><li>Patient data stays out of logs and error reports.</li></ul>
+      <p class="scene"><b>What you would see.</b> A staff member drops in a photo of an insurance card, and the form fills itself, marked as filled by AI.</p>
+      <p class="stack">Built with Rails, PostgreSQL, Next.js, React, OpenAI, Twilio, AWS.</p>
+      
+    </article>
+    <article class="pr" id="sai-identity" data-status="In progress">
+      <h4>SAI Identity <span class="chip">In progress</span></h4>
+      <p class="what">One login and one directory of people and practices for every ScribeRunner product.</p>
+      <p class="part"><b>My part.</b> I built it from scratch.</p>
+      <ul><li>An OpenID Connect server with rotating refresh tokens: reusing an old one revokes the whole chain.</li><li>Email codes, authenticator apps and passkeys, with sign-out across every app.</li><li>Tested against the OpenID Foundation&#x27;s conformance suite.</li></ul>
+      <p class="scene"><b>What you would see.</b> A nurse signs in with a passkey, opens two products, clicks Sign out everywhere, and both close.</p>
+      <p class="stack">Built with Python, FastAPI, PostgreSQL, Authlib, WebAuthn, React, AWS, Terraform.</p>
+      
+    </article>
+  </section>
 
-    <h3>ScriberunnerAI <span>Full-stack engineer, US healthcare, remote, since September 2025</span></h3>
-    <details data-ext="66"><summary><span class="nm">Clinical Auditing Portal</span><span class="num cells">66</span></summary><div class="story"><h4>66 audit types, out of spreadsheets</h4><p>Nursing homes used to run their compliance audits in spreadsheets. I built the Clinical Auditing Portal from the first commit as its only engineer. Staff submit, review and approve audits across 66 audit types, behind 151 API endpoints.</p><p>Access is split across 7 roles and scoped to each facility, and patient data is masked in analytics. I led an OWASP Top 10 review and fixed every finding. It ships with 1,025 backend tests and 160 Playwright tests.</p><p class="kit">Built with FastAPI, SQLAlchemy, PostgreSQL, Redis, Celery, Next.js, React, TypeScript, AWS.</p></div></details>
-    <details data-ext="71"><summary><span class="nm">Turning Excel workbooks into forms</span><span class="num cells">71</span></summary><div class="story"><h4>Uncategorised keywords, from 71% to 1.8%</h4><p>The client's audit rules lived in Excel workbooks. I wrote a pipeline that turns them into a managed form library of 203 criteria and 435 keywords.</p><p>Uncategorised keywords fell from 71% to 1.8%.</p><p class="kit">Built with Python, YAML, PostgreSQL.</p></div></details>
-    <details data-ext="115"><summary><span class="nm">Prior Authorization API</span><span class="num cells">115</span></summary><div class="story"><h4>115 API operations, from scratch</h4><p>Medical practices check insurance eligibility and submit prior authorizations through this API. I designed and built the backend as its founding engineer.</p><p>It connects to the Availity clearinghouse and the NPPES provider registry, so staff no longer look things up by hand in payer portals. Sign-in uses two-factor codes by SMS.</p><p class="kit">Built with Ruby on Rails 8, PostgreSQL, Redis, ActionCable, Twilio, AWS S3, RSpec.</p></div></details>
+  <section class="co c-torba" data-co="torba" data-place="doha">
+    <h3><i></i>Torba</h3>
+    <p class="about">A food and grocery company in Qatar: a market, cloud kitchens, cafes and a farm. I&#x27;ve been a full-stack engineer there since January 2026.</p>
+    <article class="pr" id="torba-erp" data-status="Live">
+      <h4>Torba ERP <span class="chip">Live</span></h4>
+      <p class="what">Torba&#x27;s own system for products, recipes, kitchens, stock and orders.</p>
+      <p class="part"><b>My part.</b> I started it and I own the store API, the content system, the integrations and performance. Another developer built most of the till and kitchen screens.</p>
+      <ul><li>The products list went from 9.2 seconds and 5,832 queries to 1.2 seconds and 13.</li><li>Sorting by price went from 844 queries to 16.</li><li>Linked four delivery apps, so their orders reach the right kitchen.</li><li>Cut the backend checks from about 11m30s to 4m27s.</li></ul>
+      <p class="scene"><b>What you would see.</b> A new delivery-app order pops onto the right kitchen&#x27;s board within seconds.</p>
+      <p class="stack">Built with Django, PostgreSQL, Redis, Celery, Next.js, Docker, AWS.</p>
+      
+    </article>
+    <article class="pr" id="torba-store" data-status="Live">
+      <h4>Torba online store and app <span class="chip">Live</span></h4>
+      <p class="what">The shop where customers browse, pay and track their delivery, on the web and on phones.</p>
+      <p class="part"><b>My part.</b> I rebuilt the website on an API I wrote, and built the iPhone and Android app alone.</p>
+      <ul><li>Replaced the old ERP layer with my own API.</li><li>The whole site works in English and Arabic, right to left included.</li><li>Every server call has a hard 15-second deadline, with the last good copy as a fallback.</li></ul>
+      <p class="scene"><b>What you would see.</b> A phone shop where an added-with-Undo pill pops up as items go into the basket.</p>
+      <p class="stack">Built with Next.js, React, TypeScript, Tailwind, Expo, AWS Amplify.</p>
+      <p class="more"><a href="https://torba.co">torba.co</a></p>
+    </article>
+    <article class="pr" id="vendor-portal" data-status="Live">
+      <h4>Torba vendor portal <span class="chip">Live</span></h4>
+      <p class="what">A site where small vendors apply to trade at Torba&#x27;s markets, pick a table on a map and pay.</p>
+      <p class="part"><b>My part.</b> I started it and built payments, refunds, payment links and the vendors&#x27; online shops. A teammate added many market features.</p>
+      <ul><li>The first click holds a table, with a clock running until the vendor pays.</li><li>Card payments and refunds, with bank transfer as a fallback.</li><li>Signed webhooks for every money event.</li><li>Cut the test time from 22 minutes to 2.</li></ul>
+      <p class="scene"><b>What you would see.</b> A market map where a table turns taken the moment a vendor clicks it, with a countdown to pay.</p>
+      <p class="stack">Built with Django, PostgreSQL, Celery, Next.js, AWS.</p>
+      
+    </article>
+    <article class="pr" id="canteen" data-status="Live at its first school">
+      <h4>Torba Canteen <span class="chip">Live at its first school</span></h4>
+      <p class="what">A school canteen system where parents top up a wallet and children tap a card to collect meals.</p>
+      <p class="part"><b>My part.</b> I designed and built the base. A teammate took over in September 2026.</p>
+      <ul><li>Allergen checks roll up from the ingredients and run on every screen.</li><li>The wallet only charges when a meal is collected, with a cap per child.</li><li>Signed payment webhooks and WhatsApp alerts.</li></ul>
+      <p class="scene"><b>What you would see.</b> A child taps a card, and their photo, balance and allergy warnings appear at once.</p>
+      <p class="stack">Built with Django, PostgreSQL, Next.js, Tailwind, Docker, AWS.</p>
+      
+    </article>
+    <article class="pr" id="torba-farm" data-status="Live">
+      <h4>Torba Farm website <span class="chip">Live</span></h4>
+      <p class="what">The farm&#x27;s public site, with its story, its programmes and paid visit booking.</p>
+      <p class="part"><b>My part.</b> I built it, replacing a static site where booking was a WhatsApp link.</p>
+      <ul><li>Booking runs through the ERP, which holds and prices every place, so nothing is sold twice.</li><li>Sessions, add-ons, codes and online payment in one flow.</li><li>Confirmations go out by email and SMS.</li></ul>
+      <p class="scene"><b>What you would see.</b> A visitor picks a date and a session, adds extras and pays in one flow.</p>
+      <p class="stack">Built with Next.js, React, TypeScript, Tailwind, Torba ERP API.</p>
+      <p class="more"><a href="https://torbafarm.qa">torbafarm.qa</a></p>
+    </article>
+  </section>
 
-    <h3>Torba <span>Full-stack engineer, Doha, since January 2026</span></h3>
-    <details data-ext="193"><summary><span class="nm">Kitchen order management</span><span class="num cells">193</span></summary><div class="story"><h4>11 roles, 193 permissions</h4><p>An order management platform for cloud kitchens, with many kitchens on one system. It covers the catalog, recipes, a live kitchen display, procurement and inventory.</p><p>Orders from the Quiqqy delivery marketplace and the Odoo ERP arrive through signed webhooks, so nobody types them in by hand.</p><p class="kit">Built with Django, Django REST Framework, Django Channels, Celery, PostgreSQL, Redis, Next.js, AWS.</p></div></details>
-    <details data-ext="8171"><summary><span class="nm">The order list that timed out</span><span class="num cells">8171</span></summary><div class="story"><h4>One list, 8,171 queries</h4><p>One list endpoint was running 8,171 database queries and taking 24 seconds per request. Production was timing out.</p><p>I removed the N+1 queries and the timeouts stopped.</p><p class="kit">Built with Django, PostgreSQL, Sentry.</p></div></details>
-    <details data-ext="1"><summary><span class="nm">School canteen payments</span><span class="num cells">1</span></summary><div class="story"><h4>Exactly one wallet credit</h4><p>Parents top up a prepaid wallet, and students pay at the school canteen by tapping an NFC card. A payment can be reported three ways at once: a webhook, a redirect and a reconciliation job.</p><p>Three layers of idempotency make sure they always add up to exactly one credit. An allergen safety engine also blocks unsafe items at the till, in the kitchen and in ordering.</p><p class="kit">Built with Django, Celery, PostgreSQL, Next.js, Fatora, WhatsApp Business API, NFC.</p></div></details>
-    <details data-ext="36"><summary><span class="nm">Faster checks on every change</span><span class="num cells">36</span></summary><div class="story"><h4>CI, from 7m35s to 36s</h4><p>The canteen platform's CI run took 7 minutes 35 seconds. I cut it to 36 seconds.</p><p>Deploys run from GitHub Actions through AWS, with no SSH keys to look after.</p><p class="kit">Built with GitHub Actions, OIDC, AWS SSM.</p></div></details>
-    <details data-ext="14"><summary><span class="nm">Vendor portal</span><span class="num cells">14</span></summary><div class="story"><h4>14 business journeys in the first week</h4><p>Market vendors apply, book a table on a floor map, pay and get refunds through this portal, in English and Arabic. Every one of its 14 business journeys was live within its first week.</p><p>Vendors sign in with a one-time code on WhatsApp.</p><p class="kit">Built with Django, Next.js, TypeScript, Fatora, WhatsApp Business API.</p></div></details>
+  <section class="co c-deal" data-co="deal" data-place="us">
+    <h3><i></i>Deal Titan</h3>
+    <p class="about">A US investment-tech startup: AI due diligence on pitch decks for investors, and a sister product for founders. I work with them as an outside collaborator.</p>
+    <article class="pr" id="unicorn-factory" data-status="Live">
+      <h4>Unicorn Factory <span class="chip">Live</span></h4>
+      <p class="what">A site where founders get their pitch deck scored and practise pitching to an AI investor by voice.</p>
+      <p class="part"><b>My part.</b> I&#x27;m one of two main engineers. The CTO wrote most of the code. I built voice practice, billing, cohorts and the AI connector.</p>
+      <ul><li>Founders can use their account from Claude, ChatGPT and Cursor through a connector with 144 tools.</li><li>The AI interviewer&#x27;s typical reply went from 1.54 seconds to 1.12.</li><li>It waits for 2 seconds of silence, so it no longer talks over a founder who pauses.</li></ul>
+      <p class="scene"><b>What you would see.</b> A video-avatar investor waits through a founder&#x27;s pauses, then asks a sharp question about revenue.</p>
+      <p class="stack">Built with Django, React, FastAPI, PostgreSQL, OpenAI, Gemini, Stripe, LiveKit.</p>
+      <p class="more"><a href="https://unicornfactory.ai">unicornfactory.ai</a></p>
+    </article>
+    <article class="pr" id="deal-titan" data-status="Live">
+      <h4>Deal Titan <span class="chip">Live</span></h4>
+      <p class="what">An AI tool that reads a startup&#x27;s pitch deck and writes a due-diligence report for investors.</p>
+      <p class="part"><b>My part.</b> I&#x27;m a contributor. The CTO built most of it. I built the link to Unicorn Factory, the metrics and fixes.</p>
+      <ul><li>A bridge that shows investors the founders whose decks score well, in signed batches.</li><li>Metrics have a 3-second timeout and a 5-minute cache. An outage shows stale numbers, never zeros.</li><li>One versioned API contract kept in both products, so either side can deploy first.</li></ul>
+      <p class="scene"><b>What you would see.</b> An investor ticks Fits my mandate and requests a founder&#x27;s deck in one click.</p>
+      <p class="stack">Built with Django, PostgreSQL, React, Stripe.</p>
+      <p class="more"><a href="https://dealtitan.com">dealtitan.com</a></p>
+    </article>
+  </section>
 
-    <h3>Earlier <span>Dubai and Lahore, 2021 to 2022</span></h3>
-    <details data-ext="40"><summary><span class="nm">Bayt, automotive portal</span><span class="num cells">40</span></summary><div class="story"><h4>Search, 40% faster</h4><p>At Bayt in Dubai I built APIs and React components for an automotive portal with 3M+ monthly users, including its Electric Cars module end to end.</p><p>Moving search to Thinking Sphinx cut query latency by 40%.</p><p class="kit">Built with Ruby on Rails, React, Thinking Sphinx.</p></div></details>
-    <details data-ext="25"><summary><span class="nm">Techverx, web interfaces</span><span class="num cells">25</span></summary><div class="story"><h4>Engagement up 25%</h4><p>My first engineering job, in Lahore. I built responsive React and Next.js interfaces that raised user engagement by 25%.</p><p class="kit">Built with React, Next.js, TypeScript, Tailwind CSS, GraphQL.</p></div></details>
+  <section class="co c-syllaby" data-co="syllaby" data-place="us">
+    <h3><i></i>Syllaby</h3>
+    <p class="about">A US AI video company. Its product turns an idea into a finished video for social media.</p>
+    <article class="pr" id="syllaby-video" data-status="Live">
+      <h4>Video generation pipelines <span class="chip">Live</span></h4>
+      <p class="what">A service that turns an idea into a finished short video, with script, AI voice, visuals and captions.</p>
+      <p class="part"><b>My part.</b> I worked on the video generation pipelines, the AI voices and the ad-generation pipelines.</p>
+      <ul><li>Pipelines that take a video from script to visuals, voice and captions.</li><li>Ad-generation pipelines.</li><li>Added each new AI video and voice model as it came out.</li></ul>
+      <p class="scene"><b>What you would see.</b> A user types a topic, and a minute later a vertical video with voice-over and captions is ready to post.</p>
+      <p class="stack">Built with FastAPI, Next.js, PostgreSQL, AI video and voice models.</p>
+      <p class="more"><a href="https://syllaby.io">syllaby.io</a></p>
+    </article>
+  </section>
 
-    <h3>Open source <span>Code you can read</span></h3>
-    <details data-ext="30"><summary><span class="nm">HireMatch and other public code</span><span class="num cells">30</span></summary><div class="story"><h4>30 endpoints that shortlist CVs</h4><p>HireMatch is an API that ranks CVs against a job description and writes an assessment of each candidate.</p><p>Also on my GitHub: a starter that turns a Telnyx phone number into a real-time AI phone agent, and a document assistant that answers in English, Arabic and French.</p><p class="kit">Built with FastAPI, OpenAI embeddings, LangChain, FAISS.</p><p class="kit">See <a href="https://github.com/talhabinjaved/HireMatch">HireMatch</a>, <a href="https://github.com/talhabinjaved/voice-ai-agents-openai-telnyx">voice agent</a>, <a href="https://github.com/talhabinjaved/ai-document-assistant">document assistant</a>.</p></div></details>
+  <section class="co c-own" data-co="own" data-place="lahore">
+    <h3><i></i>Freelance and open source</h3>
+    <p class="about">Client work I took on myself, and code anyone can read.</p>
+    <article class="pr" id="boatastic" data-status="Live" data-place="dubai">
+      <h4>Boatastic <span class="chip">Live</span></h4>
+      <p class="what">A site where people in Dubai rent a yacht by the hour or browse yachts for sale, and pay online.</p>
+      <p class="part"><b>My part.</b> I built the site, the API and the admin panel for the client. Another developer did some early pages.</p>
+      <ul><li>Booking with add-ons, where each booking moves through 7 statuses from pending to completed.</li><li>Online payment with signed confirmations.</li><li>An admin panel for yachts, add-ons, payment links and suppliers.</li></ul>
+      <p class="scene"><b>What you would see.</b> A visitor books a 3-hour catamaran trip, pays from an emailed link, and it turns Paid on the staff dashboard.</p>
+      <p class="stack">Built with Next.js, TypeScript, Tailwind, FastAPI, PostgreSQL, Redis.</p>
+      <p class="more"><a href="https://www.boatastic.ae">boatastic.ae</a></p>
+    </article>
+    <article class="pr" id="voice-starter" data-status="Public">
+      <h4>Voice AI agent starter <span class="chip">Public</span></h4>
+      <p class="what">A template that turns a phone number into an AI receptionist.</p>
+      <p class="part"><b>My part.</b> I built all of it.</p>
+      <ul><li>Streams call audio both ways in the phone&#x27;s own format, so nothing needs converting.</li><li>Tools to transfer a caller or end a call politely.</li><li>Transfers wait until the AI finishes speaking.</li></ul>
+      <p class="scene"><b>What you would see.</b> You call, ask for billing, hear that you&#x27;re being connected, and the line rings through.</p>
+      <p class="stack">Built with Python, FastAPI, WebSockets, OpenAI Realtime, Telnyx.</p>
+      <p class="more"><a href="https://github.com/talhabinjaved/voice-ai-agents-openai-telnyx">GitHub</a></p>
+    </article>
+    <article class="pr" id="demos" data-status="Public">
+      <h4>Smaller AI demos <span class="chip">Public</span></h4>
+      <p class="what">Three public demos: a CV shortlister, a customer-service phone agent and a document assistant.</p>
+      <p class="part"><b>My part.</b> I built them.</p>
+      <ul><li>HireMatch shortlists CVs against a job description.</li><li>A phone agent for customer service on RingCentral.</li><li>A document assistant that answers in English, Arabic and French.</li></ul>
+      <p class="scene"><b>What you would see.</b> You upload a document, ask a question in Arabic, and get the answer with its source.</p>
+      <p class="stack">Built with FastAPI, Flask, Node.js, OpenAI, LangChain.</p>
+      <p class="more"><a href="https://github.com/talhabinjaved">GitHub</a></p>
+    </article>
+  </section>
 
-    <h3>Talha <span>The person</span></h3>
-    <details data-ext="7"><summary><span class="nm">About me</span><span class="num cells">7</span></summary><div class="story"><h4>7+ years of production software</h4><p>I'm a senior full-stack and AI engineer. I design, build and run production platforms end to end, and most of my recent work is real-time AI voice agents and the multi-tenant products around them.</p><p>I work between Doha and Lahore, with clients in Qatar and the US. I studied computer science at FAST-NUCES in Lahore.</p><p class="kit">Built with Python, TypeScript, FastAPI, Django, Next.js, React, PostgreSQL, AWS, Azure.</p></div></details>
-    <details data-ext="0"><summary><span class="nm">Operator</span><span class="num cells">0</span></summary><div class="story"><h4>You've reached Talha</h4><p>Email is the quickest way to get me: <a href="mailto:talhajaved02@gmail.com">talhajaved02@gmail.com</a>.</p><p>I'm also on <a href="https://www.linkedin.com/in/talhajaved02/">LinkedIn</a> and <a href="https://github.com/talhabinjaved">GitHub</a>.</p></div></details>
+  <section class="me" id="about">
+    <h2>About me</h2>
+    <p>I'm a senior full-stack and AI engineer with 7+ years of building and running production software end to end. Most of my recent work is real-time AI voice agents and the multi-tenant products around them.</p>
+    <p>I work from Lahore, with clients in Qatar and the US. Before Origen I built APIs and React components for an automotive portal at Bayt in Dubai, and web interfaces at Techverx in Lahore. I studied computer science at FAST-NUCES.</p>
+    <p class="contact"><a class="cta" href="mailto:talhajaved02@gmail.com">talhajaved02@gmail.com</a> <a href="https://www.linkedin.com/in/talhajaved02/">LinkedIn</a> <a href="https://github.com/talhabinjaved">GitHub</a></p>
   </section>
 </main>
-
-<footer class="wrap foot">
-  <p>Talha Javed, Lahore and Doha. <a href="mailto:talhajaved02@gmail.com">talhajaved02@gmail.com</a></p>
-</footer>
-
-<div class="callbar" id="callbar" hidden>
-  <div class="wrap">
-    <span class="cells" id="bar-num"></span>
-    <p><span id="bar-name"></span> <span id="bar-clock"></span></p>
-    <button type="button" class="hang" id="hang">Hang up</button>
-  </div>
-</div>
 </body>
 </html>
